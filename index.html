@@ -1,27 +1,35 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Açaí Nobre — Gestão</title>
+  <title>Açaí Nobre — Gestão Empresarial</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <section id="login-screen" class="auth-screen">
     <div class="auth-card">
       <div class="brand-badge">Açaí Nobre</div>
       <h1>Raiz como tem que ser</h1>
-      <p class="muted">Acesso inicial: <strong>admin</strong> / <strong>1234</strong></p>
+      <p id="conn-badge" class="status-pill"></p>
+
       <form id="login-form">
-        <label>Utilizador
-          <input type="text" id="login-user" value="admin" required />
+        <label>E-mail
+          <input type="email" id="login-email" placeholder="voce@acainobre.com" required />
         </label>
-        <label>Palavra-passe
-          <input type="password" id="login-pass" value="1234" required />
+        <label>Senha
+          <input type="password" id="login-pass" placeholder="••••••••" required />
         </label>
         <button type="submit" class="btn-primary">Entrar</button>
       </form>
-      <p id="login-error" class="error-msg"></p>
+
+      <div class="auth-links">
+        <button type="button" id="btn-reset-pass" class="link-btn">Esqueci minha senha</button>
+        <button type="button" id="btn-local-mode" class="link-btn">Usar sem nuvem (local)</button>
+      </div>
+      <p id="login-msg" class="error-msg"></p>
     </div>
   </section>
 
@@ -31,23 +39,35 @@
         <strong>Açaí Nobre</strong>
         <span>Raiz como tem que ser</span>
       </div>
+
+      <label class="unit-selector">Unidade
+        <select id="unit-select"></select>
+      </label>
+
       <nav id="nav-links">
         <button data-view="dashboard" class="active">Dashboard</button>
         <button data-view="producao">Produção / Telas</button>
         <button data-view="vendas">Vendas e Entregas</button>
         <button data-view="clientes">Clientes</button>
-        <button data-view="financeiro">Contas</button>
+        <button data-view="financeiro">Financeiro</button>
         <button data-view="estoque">Estoque</button>
         <button data-view="agenda">Agenda</button>
-        <button data-view="relatorios">Relatórios & Backup</button>
+        <button data-view="relatorios">Relatórios & IA</button>
         <button data-view="config">Configurações</button>
       </nav>
-      <button id="btn-logout" class="btn-outline">Sair</button>
+
+      <div class="sidebar-footer">
+        <small id="user-badge"></small>
+        <button id="btn-logout" class="btn-outline">Sair</button>
+      </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <h2 id="view-title">Dashboard</h2>
+        <div>
+          <h2 id="view-title">Dashboard</h2>
+          <small id="mode-indicator" class="muted"></small>
+        </div>
         <div class="topbar-actions">
           <button id="btn-quick-sale" class="btn-green">+ Novo Pedido</button>
         </div>
@@ -59,11 +79,13 @@
       <button data-view="dashboard" class="active">Início</button>
       <button data-view="producao">Telas</button>
       <button data-view="vendas">Vendas</button>
+      <button data-view="financeiro">Caixa</button>
       <button data-view="estoque">Estoque</button>
       <button data-view="relatorios">Mais</button>
     </nav>
   </div>
 
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
