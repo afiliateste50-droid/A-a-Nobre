@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açaí Nobre — Gestão</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="login-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-badge">Açaí Nobre</div>
+      <h1>Raiz como tem que ser</h1>
+      <p class="muted">Acesso inicial: <strong>admin</strong> / <strong>1234</strong></p>
+      <form id="login-form">
+        <label>Utilizador
+          <input type="text" id="login-user" value="admin" required />
+        </label>
+        <label>Palavra-passe
+          <input type="password" id="login-pass" value="1234" required />
+        </label>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>Açaí Nobre</strong>
+        <span>Raiz como tem que ser</span>
+      </div>
+      <nav id="nav-links">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="producao">Produção / Telas</button>
+        <button data-view="vendas">Vendas e Entregas</button>
+        <button data-view="clientes">Clientes</button>
+        <button data-view="financeiro">Contas</button>
+        <button data-view="estoque">Estoque</button>
+        <button data-view="agenda">Agenda</button>
+        <button data-view="relatorios">Relatórios & Backup</button>
+        <button data-view="config">Configurações</button>
+      </nav>
+      <button id="btn-logout" class="btn-outline">Sair</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="view-title">Dashboard</h2>
+        <div class="topbar-actions">
+          <button id="btn-quick-sale" class="btn-green">+ Novo Pedido</button>
+        </div>
+      </header>
+      <div id="view-container"></div>
+    </main>
+
+    <nav class="bottom-nav" id="mobile-nav">
+      <button data-view="dashboard" class="active">Início</button>
+      <button data-view="producao">Telas</button>
+      <button data-view="vendas">Vendas</button>
+      <button data-view="estoque">Estoque</button>
+      <button data-view="relatorios">Mais</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
